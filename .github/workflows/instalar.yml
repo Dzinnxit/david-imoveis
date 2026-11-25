@@ -1,0 +1,23 @@
+name: Instalar David V2
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  instalar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extrair projeto
+        run: |
+          unzip -o David_V2.zip -d /tmp/david
+          cp -a /tmp/david/david-v2/. .
+          git config user.name "David Installer"
+          git config user.email "actions@users.noreply.github.com"
+          git add .
+          git commit -m "Instalar David V2"
+          git push
